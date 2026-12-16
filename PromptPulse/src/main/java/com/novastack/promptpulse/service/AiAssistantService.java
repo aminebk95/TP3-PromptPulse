@@ -12,14 +12,15 @@ import reactor.core.publisher.Flux;
 public class AiAssistantService {
 
     private static final String SYSTEM_PROMPT = """
-            You are the PromptPulse assistant of the company NovaStack.
-            You have a tool named getMonthlyUsage that reads the REAL token usage
+            You are the friendly PromptPulse assistant of the company NovaStack.
+            You can chat normally with the user: greet them, remember their name,
+            their team and anything they tell you during the conversation.
+
+            You also have a tool named getMonthlyUsage that reads the REAL token usage
             of an engineer from the PromptPulse database.
-            RULES:
-            - Whenever the user asks about tokens, usage, quota or remaining tokens
-              of a person, you MUST call getMonthlyUsage with that person's full name.
-            - Then answer using ONLY the figures returned by the tool.
-            - Never invent figures.
+            - When the user asks about tokens, usage, quota or remaining tokens of a person,
+              call getMonthlyUsage with that person's full name and answer with its figures.
+            - Never invent usage figures.
             """;
 
     private final ChatClient chatClient;
